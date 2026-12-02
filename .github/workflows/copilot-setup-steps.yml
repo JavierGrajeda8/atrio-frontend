@@ -58,5 +58,5 @@ jobs:
       - name: Navegador para Playwright (cuando existe e2e/)
         run: |
           if [ -d e2e ]; then
-            pnpm exec playwright install --with-deps chromium
+            pnpm --filter @atrio/e2e exec playwright install --with-deps chromium
           fi
