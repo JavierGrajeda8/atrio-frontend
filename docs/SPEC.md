@@ -974,7 +974,7 @@ Las entidades de Fases 2–4 están en §14.
 ```json
 { "error": { "code": "VISIT_EXPIRED", "message": "El pase venció hoy a las 18:00.", "details": {"valid_until": "2026-10-08T18:00:00-06:00"}, "request_id": "01J…" } }
 ```
-`code` es estable y en inglés (`SCREAMING_SNAKE_CASE`); `message` viene localizado según `Accept-Language`.
+`code` es estable y en inglés (`SCREAMING_SNAKE_CASE`); `message` viene localizado según `Accept-Language`. El contrato publica los códigos de la plataforma en la extensión `x-error-codes` del esquema `ErrorBody` (lista abierta, no un `enum`: añadir un código no rompe a los clientes generados); el 422 documentado de toda operación es `ErrorResponse` con `VALIDATION_ERROR`.
 - **API-04** Paginación por cursor: `?limit=50&cursor=…` → `{ "data": [...], "page": { "next_cursor": "…", "has_more": true } }`. Cursor opaco (base64 de `(created_at, id)`). `limit` máximo 200.
 - **API-05** `Idempotency-Key` obligatorio en POST que crean recursos sensibles (visitas, acceso manual, sincronización offline; Fase 2: pagos y cargos). Se guarda 24 h.
 - **API-06** Cabeceras de rate limit `RateLimit-Policy` / `RateLimit` y `Retry-After` en 429.
