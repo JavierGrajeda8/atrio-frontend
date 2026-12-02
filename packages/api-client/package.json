@@ -10,7 +10,7 @@
     "./mocks": "./src/mocks.ts"
   },
   "scripts": {
-    "generate": "openapi-typescript ../../openapi/openapi.json -o src/generated/schema.d.ts && node scripts/generate-mocks.mjs",
+    "generate": "openapi-typescript ../../openapi/openapi.json -o src/generated/schema.d.ts && node scripts/generate-error-codes.mjs && node scripts/generate-mocks.mjs",
     "postinstall": "pnpm run generate",
     "typecheck": "tsc --noEmit"
   },

@@ -1,25 +1,10 @@
 import type { MessageId } from "@atrio/i18n";
+import { KNOWN_ERROR_CODES } from "./generated/error-codes";
 import statusCodes from "./status-codes.json" with { type: "json" };
 
-/**
- * Códigos estables de la plataforma (API-03). El contrato publica `code` solo como `string`, así
- * que esta lista se mantiene a mano contra `platform/errors.py` del backend; un código nuevo que
- * llegue sin estar aquí se muestra con el mensaje de su estado HTTP (ver `messageIdFor`).
- */
-export const KNOWN_ERROR_CODES = [
-  "VALIDATION_ERROR",
-  "UNAUTHENTICATED",
-  "FORBIDDEN",
-  "NOT_FOUND",
-  "METHOD_NOT_ALLOWED",
-  "HTTP_ERROR",
-  "INTERNAL_ERROR",
-  "MEMBERSHIP_NOT_ACTIVE",
-  "STEP_UP_REQUIRED",
-  "PRECONDITION_REQUIRED",
-  "PRECONDITION_FAILED",
-  "SERVICE_UNAVAILABLE",
-] as const;
+// Códigos estables de la plataforma (API-03): se generan de `x-error-codes` del contrato. Un código
+// que llegue en ejecución sin estar aquí se muestra con el mensaje de su estado HTTP (`messageIdFor`).
+export { KNOWN_ERROR_CODES };
 
 export type KnownErrorCode = (typeof KNOWN_ERROR_CODES)[number];
 

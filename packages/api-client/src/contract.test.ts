@@ -12,7 +12,9 @@ const residentialPath = "/api/v1/residentials/{residential_id}";
 
 type Contract = {
   paths: Record<string, Record<string, unknown>>;
-  components: { schemas: Record<string, { properties: Record<string, unknown> }> };
+  components: {
+    schemas: Record<string, { properties: Record<string, unknown> } & Record<string, unknown>>;
+  };
 };
 
 // Genera el cliente desde `contract` en un directorio aparte y compila el consumidor contra él.
@@ -46,6 +48,19 @@ function compileAgainst(contract: Contract): { status: number | null; output: st
     { cwd: pkgDir, encoding: "utf-8" },
   );
   expect(generated.status, generated.stdout + generated.stderr).toBe(0);
+
+  const codes = spawnSync(
+    "node",
+    [
+      join(pkgDir, "scripts", "generate-error-codes.mjs"),
+      "--contract",
+      resolve(workDir, "contract.json"),
+      "--out",
+      resolve(workDir, "src/generated/error-codes.ts"),
+    ],
+    { encoding: "utf-8" },
+  );
+  expect(codes.status, codes.stdout + codes.stderr).toBe(0);
 
   const tsc = spawnSync("pnpm", ["exec", "tsc", "--noEmit", "-p", resolve(workDir)], {
     cwd: pkgDir,
@@ -119,5 +134,16 @@ describe("cambios del contrato rompen tsc en el consumidor (REP-07)", () => {
     const result = compileAgainst(contract);
     expect(result.status).not.toBe(0);
     expect(result.output).toContain("Property 'name' does not exist");
+  }, 60_000);
+
+  it("falla si el contrato publica un código de error sin mensaje api.error.<CODE> (API-03)", () => {
+    const contract = currentContract();
+    const errorBody = contract.components.schemas["ErrorBody"];
+    expect(errorBody).toBeDefined();
+    if (!errorBody) return;
+    errorBody["x-error-codes"] = [...(errorBody["x-error-codes"] as string[]), "VISIT_EXPIRED"];
+    const result = compileAgainst(contract);
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain("api.error.VISIT_EXPIRED");
   }, 60_000);
 });

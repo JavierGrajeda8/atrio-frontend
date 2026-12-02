@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import en from "../../i18n/src/locales/en-US.json";
 import es from "../../i18n/src/locales/es-GT.json";
@@ -151,19 +150,5 @@ describe("catálogo de errores", () => {
         expect(catalog[`api.error.${code}`], code).not.toMatch(/[{}]|undefined/);
       }
     }
-  });
-
-  it("la lista de códigos conocidos coincide con la del backend cuando está disponible", () => {
-    const path = "../backend/src/atrio/platform/errors.py";
-    let source: string;
-    try {
-      source = readFileSync(path, "utf-8");
-    } catch {
-      return; // sin el repositorio del backend al lado (p. ej. en CI) no se puede comparar
-    }
-    const backend = [...source.matchAll(/^([A-Z][A-Z_]+) = "\1"$/gm)]
-      .map((match) => match[1])
-      .sort();
-    expect([...KNOWN_ERROR_CODES].sort()).toEqual(backend);
   });
 });
