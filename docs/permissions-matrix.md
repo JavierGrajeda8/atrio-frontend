@@ -2,7 +2,7 @@
 
 > **No editar a mano.** Se genera desde [`permissions.yaml`](../permissions.yaml) con `make docs-permissions` (ROL-04). La matriz de producto con sus notas está en `SPEC.md` §4.2.
 
-Leyenda: ✅ `all` todo el residencial · 🏠 `unit` su unidad · 🔸 `own` lo propio · ⚙ condición de dominio que el endpoint aplica · 🔒 exige step-up · — sin acceso. Los permisos marcados con † no están literalmente en la matriz de SPEC §4.2 y esperan confirmación.
+Leyenda: ✅ `all` todo el residencial · 🏠 `unit` su unidad · 🔸 `own` lo propio · ⚙ condición de dominio que el endpoint aplica · 🔒 exige step-up · — sin acceso. Los permisos marcados con † no están literalmente en la matriz de SPEC §4.2; se confirmaron en DECISIONS Q-42.
 
 ## Roles
 
